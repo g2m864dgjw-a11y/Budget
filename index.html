@@ -16,10 +16,11 @@
 <link rel="icon" href="icon-192.png">
 <style>
 :root{color-scheme:dark;--bg:#000;--card:#141416;--ink:#f5f5f7;--soft:#a1a1a8;--line:#2a2a2e;--field:#232327;--bank:#3b8eea;--rev:#d9822b;--sav:#1fa971;--a:#8d8d95;--b:var(--bank);--bad:#ff9d94}
-html{background:#000;-webkit-text-size-adjust:100%;padding-top:env(safe-area-inset-top,0px)}[hidden]{display:none!important}
-body{margin:0;-webkit-tap-highlight-color:transparent}
+html{background:#000;-webkit-text-size-adjust:100%;height:100%;overflow:hidden}[hidden]{display:none!important}
+body{margin:0;-webkit-tap-highlight-color:transparent;position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden}
+#sc{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}header{flex:none;padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,sans-serif;}
 .w{max-width:760px;margin:auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 h1,h2,.big{font-family:system-ui,-apple-system,sans-serif;line-height:1.1;margin:0}
 h1{font-size:22px}h2{font-size:22px;margin:34px 0 12px}
@@ -63,14 +64,14 @@ label{display:block;font-size:14px;font-weight:500}label input{margin-top:5px;fo
 .leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}.leg i{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--b);margin-right:7px}.leg i.a{background:var(--a)}.g .chart i,.g .leg i{background:var(--sav)}
 .hb{padding:7px 0}.hb div{display:flex;justify-content:space-between;gap:10px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:right;padding:9px 3px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:var(--soft);font-size:13px}td button{background:none;padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:500}
-.tabs svg{display:block;margin:0 auto 3px}.tabs{position:fixed;z-index:21;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}.tabs .w{display:flex;gap:2px;padding-block:6px}.tabs button{flex:1;background:none;color:var(--soft);min-height:52px;padding:4px 0;font-size:12px;font-weight:500}.tabs button[aria-selected=true]{color:var(--ink);font-weight:600}
+.tabs svg{display:block;margin:0 auto 3px}.tabs{position:relative;z-index:21;flex:none;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}.tabs .w{display:flex;gap:2px;padding-block:6px}.tabs button{flex:1;background:none;color:var(--soft);min-height:52px;padding:4px 0;font-size:12px;font-weight:500}.tabs button[aria-selected=true]{color:var(--ink);font-weight:600}
 dialog{border:0;border-radius:20px;background:var(--card);color:var(--ink);width:min(440px,calc(100vw - 32px));padding:20px;max-height:86dvh;overflow:auto;position:fixed;inset:0;margin:auto;height:fit-content;z-index:21}#bd{position:fixed;inset:0;background:#000b;z-index:20}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}.chk input{width:22px;height:22px;min-height:0;margin:0;flex:none;accent-color:var(--sav)}
 #calc{inset:auto 0 calc(66px + env(safe-area-inset-bottom,0px));width:min(420px,calc(100vw - 16px));margin:0 auto;padding:10px;z-index:22;max-height:none;background:#1c1c20;border:1px solid #3a3a40;box-shadow:0 -8px 30px #000}
 .ch{display:flex;gap:8px;align-items:stretch}.ch button{padding:0;width:48px;flex:none;font-size:18px}#cout{flex:1;background:#000;border-radius:12px;padding:6px 12px;text-align:right;min-height:62px;display:grid;align-content:center}#cexp{color:var(--soft);font-size:14px;overflow:hidden;white-space:nowrap;direction:rtl;min-height:20px}#cexp span{direction:ltr;unicode-bidi:isolate}#cres{font:700 26px/1.15 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
 .keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}.keys button{min-height:44px;padding:0;font-size:20px;font-weight:500;touch-action:manipulation;background:#2b2b30}.keys .o{background:#414148}.keys .q{background:var(--bank);color:#000}
-body.co{padding-bottom:calc(var(--ch,350px) + 90px + env(safe-area-inset-bottom,0px))}body.co #dlg{margin-top:10px;max-height:calc(100dvh - var(--ch,350px) - 90px - env(safe-area-inset-bottom,0px))}body.co #msg{bottom:auto;top:calc(12px + env(safe-area-inset-top,0px))}
-@media(min-width:1100px){#calc{left:auto;right:24px;width:320px}body.co{padding-bottom:90px}body.co #dlg{margin:auto;max-height:86dvh}}
+body.co #sc{padding-bottom:calc(var(--ch,350px) + 16px)}body.co #dlg{margin-top:10px;max-height:calc(100dvh - var(--ch,350px) - 90px - env(safe-area-inset-bottom,0px))}body.co #msg{bottom:auto;top:calc(12px + env(safe-area-inset-top,0px))}
+@media(min-width:1100px){#calc{left:auto;right:24px;width:320px}body.co #sc{padding-bottom:0}body.co #dlg{margin:auto;max-height:86dvh}}
 [inert]{opacity:.35}#bcalc[aria-pressed=true]{color:var(--bank)}
 dialog form{display:grid;gap:14px}dialog h2{margin:0}.act{display:flex;gap:8px;flex-wrap:wrap}.act button{flex:1}
 #msg{position:fixed;z-index:30;left:16px;right:16px;bottom:calc(80px + env(safe-area-inset-bottom,0px));margin:auto;max-width:440px;background:var(--ink);color:#000;border-radius:12px;padding:12px 16px;font-size:15px}
@@ -79,13 +80,13 @@ dialog form{display:grid;gap:14px}dialog h2{margin:0}.act{display:flex;gap:8px;f
 </head>
 <body>
 <h1 class="sr">Budget</h1><header><div class="w" id="hd"></div></header>
-<main class="w" id="main"><div class="empty"><p>Chargement de ton budget…</p></div></main>
-<footer class="soft" style="text-align:center;font-size:13px;padding:22px 16px 14px">Powered by Pimo</footer>
+<div id="sc"><main class="w" id="main"><div class="empty"><p>Chargement de ton budget…</p></div></main>
+<footer class="soft" style="text-align:center;font-size:13px;padding:22px 16px 14px">Powered by Pimo</footer></div>
 <nav class="tabs"><div class="w"><button data-tab="mois" id="t-mois"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.500zM9.500 21v-6h5v6"/></svg>Accueil</button><button data-tab="charges" id="t-charges"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 6l1.500 1.500L8 4.500M3.500 13l1.500 1.500L8 11.500M3.500 20l1.500 1.500L8 18.500M12 6h8.500M12 13h8.500M12 20h8.500"/></svg>Charges</button><button data-tab="livrets" id="t-livrets"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.500" ry="3"/><path d="M4.500 6v6c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3V6M4.500 12v6c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3v-6"/></svg>Livrets</button><button data-tab="annee" id="t-annee"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>Année</button><button id="bcalc" data-act="calc" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="2.5" width="15" height="19" rx="3"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg>Calcul</button></div></nav>
 <div id="bd" hidden></div><dialog id="dlg" aria-modal="true"></dialog><dialog id="calc" aria-label="Calculatrice"><div class="ch"><button data-act="ccopy" aria-label="Copier le résultat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="display:block;margin:auto" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M5 15H4V5a2 2 0 0 1 2-2h9v2"/></svg></button><div id="cout"><div id="cexp"></div><div id="cres" aria-live="polite">0</div></div><button data-act="ccl" aria-label="Fermer la calculatrice">✕</button></div><div class="keys"><button data-k="C" class="o" aria-label="Effacer tout">C</button><button data-k="p" class="o" aria-label="Parenthèse">( )</button><button data-k="%" class="o" aria-label="Pour cent">%</button><button data-k="/" class="o" aria-label="Diviser">÷</button><button data-k="7" class="">7</button><button data-k="8" class="">8</button><button data-k="9" class="">9</button><button data-k="*" class="o" aria-label="Multiplier">×</button><button data-k="4" class="">4</button><button data-k="5" class="">5</button><button data-k="6" class="">6</button><button data-k="-" class="o" aria-label="Moins">−</button><button data-k="1" class="">1</button><button data-k="2" class="">2</button><button data-k="3" class="">3</button><button data-k="+" class="o" aria-label="Plus">+</button><button data-k="0" class="">0</button><button data-k="." class="" aria-label="Virgule">,</button><button data-k="b" class="" aria-label="Effacer le dernier">⌫</button><button data-k="=" class="q" aria-label="Égal">=</button></div></dialog><div id="msg" role="status" hidden></div>
 <script>
 {
-const $=s=>document.querySelector(s),main=$('#main'),dlg=$('#dlg');
+const $=s=>document.querySelector(s),main=$('#main'),sc=$('#sc'),dlg=$('#dlg');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const r2=n=>Math.round((+n||0)*100)/100;
 const F=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}),F0=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
@@ -169,14 +170,17 @@ function vAn(){const Y=[...new Set(ids().map(x=>x.slice(0,4)))];if(!Y.includes(y
 ${lv.length?fold('lv','Évolution des livrets','<div class="g">'+(evo===null?'':`<p class="soft" style="margin-bottom:8px"><span class="num">${evo>=0?'+':'−'}${eur(Math.abs(evo))}</span> depuis ${MN[L.indexOf(lv[0])]}</p>`)+chart('lv',[{n:'Livrets',c:'',f:m=>calc(m).liv}],L.map(m=>m?.livrets?.length?m:undefined))+'</div>'):''}
 ${fold('by','Où partent tes charges',B.map(b=>`<div class="hb"><div><span>${esc(b[0])}</span><span class="num">${eur(b[1])}</span></div><div class="track" style="margin:4px 0"><i style="width:${b[1]/bm*100}%"></i></div></div>`).join(''))}
 ${fold('mm','Mois par mois',`<table><thead><tr><th>Mois</th><th>Revenus</th><th>Charges</th><th>Épargné</th><th>Livrets</th></tr></thead><tbody>${L.map((m,i)=>{if(!m)return'';const c=calc(m);return`<tr><td><button data-open="${year}-${String(i+1).padStart(2,'0')}">${['Janv.','Févr.','Mars','Avr.','Mai','Juin','Juil.','Août','Sept.','Oct.','Nov.','Déc.'][i]}</button></td>${[c.inc,c.mine,c.save,c.liv].map(v=>`<td class="num">${F0.format(v)}</td>`).join('')}</tr>`}).join('')}</tbody></table>`)}${saveBox()}`}
-function render(){const y=scrollY;for(const b of document.querySelectorAll('.tabs [data-tab]'))b.dataset.tab===tab?(b.setAttribute('aria-current','page'),b.setAttribute('aria-selected','true')):(b.removeAttribute('aria-current'),b.removeAttribute('aria-selected'));
+function render(){const y=sc.scrollTop;for(const b of document.querySelectorAll('.tabs [data-tab]'))b.dataset.tab===tab?(b.setAttribute('aria-current','page'),b.setAttribute('aria-selected','true')):(b.removeAttribute('aria-current'),b.removeAttribute('aria-selected'));
  const L=ids();if(!L.length){$('#hd').innerHTML='';main.innerHTML=ready?'<div class="empty"><h2>Aucun mois enregistré</h2><p class="soft">Reprends ta sauvegarde ou commence un nouveau mois.</p><button class="go" data-act="restore">Restaurer une sauvegarde</button><button data-act="new">Créer un mois</button></div>':'<div class="empty"><p>Chargement de ton budget…</p></div>';return}
- if(!M[cur])cur=L.at(-1);if(tab!=='annee')$('#hd').innerHTML=nav();({mois:vMois,charges:vCh,livrets:vLiv,annee:vAn})[tab]();scrollTo(0,y)}
+ if(!M[cur])cur=L.at(-1);if(tab!=='annee')$('#hd').innerHTML=nav();({mois:vMois,charges:vCh,livrets:vLiv,annee:vAn})[tab]();sc.scrollTo(0,y)}
 
 function open(html,submit){dlg.innerHTML=`<form>${html}</form>`;dlg.querySelector('form').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),bad=submit(f);if(bad){let p=dlg.querySelector('.bad.err');if(!p){p=document.createElement('p');p.className='bad err';p.setAttribute('role','alert');e.target.querySelector('.act').before(p)}p.textContent=bad}else dlg.close()};if(!dlg.open){dlg.show();modal(true)}}
 /* Fenêtre de saisie : bloque le fond, mais laisse la calculatrice utilisable */
 function modal(on){$('#bd').hidden=!on;for(const e of[main,$('header'),...document.querySelectorAll('.tabs [data-tab]')])e.inert=on}
 dlg.addEventListener('close',()=>modal(false));
+/* iOS peut laisser la page décalée après la fermeture du clavier */
+const reset=()=>setTimeout(()=>{if(!/^(INPUT|SELECT)$/.test(document.activeElement?.tagName))window.scrollTo(0,0)},80);
+document.addEventListener('focusout',reset);addEventListener('pageshow',reset);addEventListener('orientationchange',reset);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(dlg.open)dlg.close();else if(calc$.open)calcOpen(false)}});
 const fi=(n,l,v,x='')=>`<label>${l}<input id="d-${n}" name="${n}" value="${esc(v)}" autocomplete="off" ${x}></label>`,dec='inputmode="decimal"',act=(ok,del)=>`<div class="act"><button type="button" data-act="close">Annuler</button><button class="go">${ok}</button></div>${del?`<button type="button" class="del" data-del="${del}">Supprimer</button>`:''}`;
 const ask=(t,p,ok,f)=>open(`<h2>${t}</h2><p>${p}</p>${act(ok)}`,()=>{f()});
@@ -185,7 +189,7 @@ function dNew(){const last=ids().at(-1),p=M[last],dflt=last?next(last):today().s
  const y0=+dflt.slice(0,4);
  open(`<h2>Nouveau mois</h2><p class="soft">Tes charges habituelles et tes livrets sont repris automatiquement.</p><div class="two"><label>Mois<select name="mo" id="d-mo" style="margin-top:5px">${MN.map((n,i)=>`<option value="${String(i+1).padStart(2,'0')}" ${i+1===+dflt.slice(5)?'selected':''}>${cap(n)}</option>`).join('')}</select></label><label>Année<select name="yr" id="d-yr" style="margin-top:5px">${[-2,-1,0,1].map(d=>`<option ${d?'':'selected'}>${y0+d}</option>`).join('')}</select></label>${fi('salary','Salaire',p?val(p.salary):'',dec)}${fi('prime',"Prime d'activité",p?val(p.prime):'',dec)}${fi('bank','Restant banque','',dec+' required placeholder="0,00"')}${fi('revolut','Restant Revolut','',dec+' required placeholder="0,00"')}</div><p class="soft">Restant banque : le solde avant l’arrivée du salaire.</p>${act('Créer le mois')}`,f=>{
  const id=f.yr+'-'+f.mo;if(M[id])return name(id)+' existe déjà.';const v={};for(const k of['salary','prime','bank','revolut'])if((v[k]=parse(f[k]))===null)return bads;
- const s=M[ids().filter(x=>x<id).at(-1)]||p;M[id]={...v,margin:s?s.margin:50,cap:s?.cap??1000,charges:clean(base()),livrets:(s?.livrets||T.livrets||[]).map(x=>({...x})),created:today()};cur=id;tab='mois';save(id);render();scrollTo(0,0);say(name(id)+' est prêt.')})}
+ const s=M[ids().filter(x=>x<id).at(-1)]||p;M[id]={...v,margin:s?s.margin:50,cap:s?.cap??1000,charges:clean(base()),livrets:(s?.livrets||T.livrets||[]).map(x=>({...x})),created:today()};cur=id;tab='mois';save(id);render();sc.scrollTo(0,0);say(name(id)+' est prêt.')})}
 function dAm(){const m=M[cur];open(`<h2>Mes montants</h2><p class="soft">${esc(name(cur))}</p><div class="two">${[['salary','Salaire',m.salary],['prime',"Prime d'activité",m.prime],['bank','Restant banque',m.bank],['revolut','Restant Revolut',m.revolut],['margin','Marge en banque',m.margin],['cap','Plafond Revolut',m.cap??1000]].map(k=>fi(k[0],k[1],val(k[2]),dec)).join('')}</div>${act('Enregistrer')}<button type="button" class="del" data-act="delm">Supprimer ce mois</button>`,f=>{const v={};for(const k of['salary','prime','bank','revolut','margin','cap'])if((v[k]=parse(f[k]))===null)return bads;edit(m=>Object.assign(m,v));render()})}
 function dCh(id){const x=M[cur].charges.find(c=>c.id===id)||{name:'',mine:0,hers:0};
  open(`<h2>${id?'Modifier la charge':'Ajouter une charge'}</h2>${fi('name','Nom',x.name,'required maxlength="40"')}<div class="two">${fi('mine','Ta part',id?val(x.mine):'',dec+' placeholder="0,00"')}${fi('hers',"Part "+who(),id?val(x.hers):'',dec+' placeholder="0,00"')}${fi('paid','Prélevé le',x.paid||'','type="date"')}${fi('day','Jour habituel',x.day||'','inputmode="numeric" placeholder="1 à 31"')}</div><label class="chk"><input type="checkbox" id="d-only" name="only" ${cur<ids().at(-1)?'checked':''}>Seulement pour ${esc(name(cur).toLowerCase())}</label><p class="soft">Sinon, repris tous les mois suivants.</p>${act('Enregistrer',id?'ch:'+esc(id):'')}`,f=>{
@@ -219,7 +223,7 @@ calc$.addEventListener('keydown',e=>{const k={Enter:'=',Backspace:'b',Delete:'C'
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.act==='close')return dlg.close();if(d.act==='calc')return calcOpen(!calc$.open);if(d.act==='ccl')return calcOpen(false);if(d.k)return key(d.k);if(d.act==='ccopy'){navigator.clipboard?.writeText(fr(last)).then(()=>say('Résultat copié.',1500),()=>{});return}
  if(!ready)return;
- if(d.tab){tab=d.tab;pick=null;render();scrollTo(0,0)}
+ if(d.tab){tab=d.tab;pick=null;render();sc.scrollTo(0,0)}
  else if(d.act==='new')dNew();
  else if(d.act==='amounts')dAm();
  else if(d.act==='backup')backup();
@@ -235,7 +239,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.del){const[k,id]=d.del.split(':'),only=$('#d-only')?.checked;edit(m=>{const p=k==='ch'?'charges':'livrets';m[p]=m[p].filter(x=>x.id!==id)});if(k==='lv')keepLiv();else if(!only)spread(id,null);dlg.close();render()}
  else if(d.y){year=d.y;pick=null;render()}
  else if(d.pick){const[id,i]=d.pick.split(':');pick={id,i:+i};render()}
- else if(d.open){cur=d.open;tab='mois';render();scrollTo(0,0)}});
+ else if(d.open){cur=d.open;tab='mois';render();sc.scrollTo(0,0)}});
 document.addEventListener('change',e=>{const t=e.target;if(!ready)return;
  if(t.id==='msel'){cur=t.value;render()}else if(t.id==='ysel'){year=t.value;pick=null;render()}});
 main.addEventListener('toggle',e=>{const k=e.target.dataset.k2;if(k)e.target.open?op.add(k):op.delete(k)},true);
